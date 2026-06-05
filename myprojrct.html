@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Unemployment Rate Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+            background: #f4f4f4;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        #message {
+            margin-top: 10px;
+            color: red;
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Unemployment Rate Calculator Created by Hairaz</h1>
+
+    <input type="number" id="unemployed" placeholder="Number of Unemployed People">
+
+    <input type="number" id="laborForce" placeholder="Total Labor Force">
+
+    <button onclick="calculateRate()">Calculate</button>
+
+    <div id="result"></div>
+    <div id="message"></div>
+</div>
+
+<script>
+function calculateRate() {
+    let unemployed = parseFloat(document.getElementById("unemployed").value);
+    let laborForce = parseFloat(document.getElementById("laborForce").value);
+
+    if (isNaN(unemployed) || isNaN(laborForce) || laborForce <= 0) {
+        document.getElementById("result").innerHTML =
+            "Please enter valid numbers.";
+        document.getElementById("message").innerHTML = "";
+        return;
+    }
+
+    let rate = (unemployed / laborForce) * 100;
+
+    document.getElementById("result").innerHTML =
+        "Unemployment Rate: " + rate.toFixed(2) + "%";
+
+    document.getElementById("message").innerHTML =
+        "Get a fucking job!";
+}
+</script>
+
+</body>
+</html>
